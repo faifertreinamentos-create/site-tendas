@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Venda de Tendas</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="logo">Tendas Pro</div>
+    <button id="menu-toggle" aria-label="Abrir menu">&#9776;</button>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#empresa">Empresa</a></li>
+        <li><a href="#produtos">Produtos</a></li>
+        <li><a href="#clientes">Clientes</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="slideshow-container">
+    <div class="slide fade">
+      <img src="https://source.unsplash.com/1600x500/?tent,event" alt="Slide 1" />
+    </div>
+    <div class="slide fade">
+      <img src="https://source.unsplash.com/1600x500/?tent,party" alt="Slide 2" />
+    </div>
+    <div class="slide fade">
+      <img src="https://source.unsplash.com/1600x500/?tent,outdoor" alt="Slide 3" />
+    </div>
+
+    <!-- Botões de navegação -->
+    <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+    <a class="next" onclick="plusSlides(1)">&#10095;</a>
+  </section>
+
+  <section class="hero">
+    <h1>Soluções em Tendas para Todo Tipo de Evento</h1>
+    <p>Venda e locação de tendas de alta qualidade.</p>
+  </section>
+
+  <section id="empresa" class="content-section">
+    <h2>Sobre a Empresa</h2>
+    <p>Com mais de 10 anos no mercado, somos especialistas em venda e locação de tendas para eventos corporativos, festas e feiras.</p>
+  </section>
+
+  <section id="produtos" class="content-section gallery">
+    <h2>Produtos</h2>
+    <div class="gallery-grid">
+      <img src="fotos_tendas/tenda1.avif" alt="Tenda 1" />
+      <img src="fotos_tendas/tenda2.avif" alt="Tenda 2" />
+      <img src="fotos_tendas/tenda3.avif" alt="Tenda 3" />
+      <img src="fotos_tendas/tenda4.avif" alt="Tenda 4" />
+    </div>
+  </section>
+
+  <section id="clientes" class="content-section">
+    <h2>Clientes</h2>
+    <ul>
+      <li>Empresa XYZ</li>
+      <li>Feira Livre SP</li>
+      <li>Casamentos dos Sonhos</li>
+      <li>Eventos Corporativos BR</li>
+    </ul>
+  </section>
+
+  <section id="contato" class="content-section contact-section">
+    <h2>Contato</h2>
+    <form action="https://formsubmit.co/seu-email@email.com" method="POST">
+      <input type="text" name="name" placeholder="Seu nome" required />
+      <input type="email" name="email" placeholder="Seu e-mail" required />
+      <textarea name="message" placeholder="Sua mensagem" required></textarea>
+      <button type="submit">Enviar</button>
+    </form>
+  </section>
+
+  <!-- Botão WhatsApp flutuante -->
+  <a href="https://wa.me/5599999999999" class="whatsapp-float" target="_blank" aria-label="Fale conosco no WhatsApp">
+    <img src="https://cdn-icons-png.flaticon.com/512/124/124034.png" alt="WhatsApp" />
+  </a>
+
+  <footer>
+    <p>&copy; 2025 Tendas Pro - Todos os direitos reservados.</p>
+  </footer>
+
+  <script>
+    // Slideshow
+    let slideIndex = 0;
+    showSlides();
+
+    function showSlides() {
+      let i;
+      const slides = document.getElementsByClassName("slide");
+      for (i = 0; i < slides.length; i++) {
+        slides[i].style.display = "none";
+      }
+      slideIndex++;
+      if (slideIndex > slides.length) { slideIndex = 1 }
+      slides[slideIndex - 1].style.display = "block";
+      setTimeout(showSlides, 5000);
+    }
+
+    function plusSlides(n) {
+      slideIndex += n - 1;
+      if (slideIndex < 0) slideIndex = 0;
+      showSlides();
+    }
+
+    // Menu hambúrguer
+    const menuToggle = document.getElementById('menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('show');
+    });
+  </script>
+</body>
+</html>
